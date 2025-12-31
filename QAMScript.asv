@@ -1,0 +1,36 @@
+%A complex exponential signal s(t) = exp(j2πf t) Q2.1B (WORKING)
+Fs=16000;%sampling rate, sps
+t=0:1/Fs:0.005; %5 milliseconds
+s = exp(1j*2*pi*1000*t);%1j is sqrt(-1)
+figure; %starts a new figure window
+%plottf(s,1/Fs);
+subplot(2,1,1);
+plot(t, s);
+ylabel('Signal Magnitude');
+xlabel('Time (s)');
+title('Exponential Signal (Time Domain)');
+
+%Implement quadrature amplitude modulation and demodulation for sampled
+%message signals Q2.1D (NOT WORKING)
+s_rate=8000
+t_samples=20;
+carrier_Fs=2100
+LP_len=35;
+passband_edge=1000;
+stopband_edge=2000
+%Input signal `m(t) = mI (t) + jmQ(t)
+%first 50 samples, 1/√2 + j/√2
+mt=(1/sqrt(2) + 1j/sqrt(2))*ones(1,50);
+%second 50 samples, −1/√2 + j/√2
+mt=(-1/sqrt(2) + 1j/sqrt(2))*ones(1,50);
+%third 50 samples, −1/√2 − j/√2
+mt=(-1/sqrt(2) - 1j/sqrt(2))*ones(1,50);
+%last 50 samples, 1/√2 − j/√2
+mt=(1/sqrt(2) - 1j/sqrt(2))*ones(1,50).
+figure;%create new figure window
+subplot(2,1,1) %2 rows, 1 column, first plot
+plot(real(v));title('In-phase signal')
+subplot(2,1,2)
+plot(imag(v));title('Quadrature signal');
+xlabel('sample number')
+
